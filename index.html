@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOID — Minecraft Visual Client</title>
+<meta name="description" content="VOID — новый взгляд на Minecraft. Скоро.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #08080d;
+  --purple: #9b5cff;
+  --text: #ffffff;
+  --muted: #898795;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 25%, #5920a52c, transparent 55%),
+    radial-gradient(ellipse at 90% 80%, #4212a015, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+nav {
+  width: min(1120px, 90%);
+  margin: 25px auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff08;
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.logo span { color: var(--purple); }
+
+.links {
+  display: flex;
+  gap: 30px;
+}
+
+.links a {
+  color: #aaa7b5;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.links a:hover { color: white; }
+
+.status {
+  font-size: 11px;
+  color: #c7a6ff;
+  background: #9b5cff18;
+  border: 1px solid #9b5cff44;
+  padding: 9px 13px;
+  border-radius: 30px;
+}
+
+.hero {
+  min-height: 690px;
+  padding: 110px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.tag {
+  color: #c5a5ff;
+  background: #9b5cff14;
+  border: 1px solid #9b5cff35;
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(75px, 15vw, 155px);
+  font-weight: 900;
+  letter-spacing: -10px;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff 20%, #b78aff 75%, #7540c9);
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 35px #9b5cff35);
+}
+
+.subtitle {
+  margin-top: 25px;
+  font-size: 17px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.description {
+  max-width: 470px;
+  margin-top: 15px;
+  color: #777583;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.buttons {
+  display: flex;
+  gap: 13px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 15px 26px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.primary {
+  color: white;
+  background: var(--purple);
+  box-shadow: 0 0 30px #9b5cff40;
+}
+
+.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 45px #9b5cff80;
+}
+
+.secondary {
+  color: white;
+  border: 1px solid #ffffff25;
+  background: #ffffff08;
+}
+
+.secondary:hover { background: #ffffff15; }
+
+section {
+  width: min(1050px, 90%);
+  margin: 70px auto;
+}
+
+.section-label {
+  color: var(--purple);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: clamp(27px, 5vw, 42px);
+  text-align: center;
+  font-weight: 800;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 13px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 40px;
+}
+
+.feature {
+  padding: 27px;
+  min-height: 190px;
+  border: 1px solid #ffffff12;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffff0b, #ffffff03);
+  transition: .3s;
+}
+
+.feature:hover {
+  border-color: #9b5cff66;
+  transform: translateY(-5px);
+}
+
+.feature .icon {
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.feature h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.launch {
+  text-align: center;
+  padding: 65px 20px;
+  border: 1px solid #9b5cff35;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at center, #54228a26, #ffffff04);
+}
+
+.launch h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.launch p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+footer {
+  border-top: 1px solid #ffffff12;
+  padding: 30px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #777583;
+  font-size: 11px;
+  gap: 15px;
+}
+
+footer strong { color: white; letter-spacing: 3px; }
+
+@media(max-width: 650px) {
+  .links { display: none; }
+  .hero { min-height: 600px; }
+  .hero h1 { letter-spacing: -5px; }
+  .features { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">V<span>.</span> VOID</div>
+  <div class="links">
+    <a href="#home">Главная</a>
+    <a href="#features">Возможности</a>
+    <a href="#about">О проекте</a>
+  </div>
+  <div class="status">● IN DEVELOPMENT</div>
+</nav>
+
+<main>
+  <div class="hero" id="home">
+    <div class="tag">THE FUTURE IS COMING</div>
+    <h1>VOID</h1>
+    <div class="subtitle">Your Minecraft. Your Style.</div>
+    <p class="description">
+      Новый взгляд на Minecraft. Современный дизайн,
+      уникальная атмосфера и совершенно новый игровой опыт.
+      Добро пожаловать в VOID.
+    </p>
+    <div class="buttons">
+      <a href="#about" class="btn primary">Узнать больше ↗</a>
+      <a href="#features" class="btn secondary">Возможности</a>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="section-label">WHY VOID?</div>
+    <h2 class="section-title">Больше, чем просто клиент.</h2>
+    <p class="section-desc">
+      Мы создаём новый визуальный опыт для Minecraft.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">✦</div>
+        <h3>Unique Design</h3>
+        <p>Современный интерфейс с вниманием к каждой детали.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">◈</div>
+        <h3>Visual Experience</h3>
+        <p>Новый визуальный стиль и индивидуальная атмосфера.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">⚡</div>
+        <h3>Performance</h3>
+        <p>Работа над комфортом и удобством использования.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="launch">
+      <div class="section-label">COMING SOON</div>
+      <h2>Enter the VOID.</h2>
+      <p>Проект находится в разработке. Следи за обновлениями.</p>
+      <a href="#" class="btn primary">COMING SOON</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>VOID</strong>
+  <span>© 2026 VOID PROJECT. All rights reserved.</span>
+  <span>Made for Minecraft community.</span>
+</footer>
+
+</body>
+</html>
