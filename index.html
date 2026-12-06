@@ -3,25 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOID — Minecraft Visual Client</title>
-<meta name="description" content="VOID — новый взгляд на Minecraft. Скоро.">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
+<title>VOID — Minecraft Visual Client</title>
+<meta name="description" content="VOID — новый визуальный опыт Minecraft. Скоро.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
 :root {
-  --bg: #08080d;
-  --purple: #9b5cff;
+  --bg: #08070d;
+  --purple: #a56aff;
+  --purple-light: #c5a1ff;
   --text: #ffffff;
   --muted: #898795;
+  --border: rgba(255,255,255,.09);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, sans-serif;
+  font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
 
@@ -30,31 +43,44 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 25%, #5920a52c, transparent 55%),
-    radial-gradient(ellipse at 90% 80%, #4212a015, transparent 40%);
+    radial-gradient(ellipse at 50% 10%, #792bca30, transparent 55%),
+    radial-gradient(ellipse at 0% 70%, #5414a51c, transparent 40%),
+    radial-gradient(ellipse at 100% 90%, #792bca18, transparent 40%);
   pointer-events: none;
   z-index: -1;
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* NAVIGATION */
+
 nav {
-  width: min(1120px, 90%);
-  margin: 25px auto;
-  padding: 15px 20px;
+  width: min(1150px, 92%);
+  margin: 22px auto;
+  padding: 17px 23px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff08;
-  border: 1px solid #ffffff12;
-  border-radius: 14px;
-  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 10;
 }
 
 .logo {
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 900;
   letter-spacing: 5px;
 }
-.logo span { color: var(--purple); }
+
+.logo span {
+  color: var(--purple);
+}
 
 .links {
   display: flex;
@@ -62,25 +88,36 @@ nav {
 }
 
 .links a {
-  color: #aaa7b5;
-  text-decoration: none;
   font-size: 13px;
+  color: #aaa7b5;
   transition: .3s;
 }
-.links a:hover { color: white; }
 
-.status {
-  font-size: 11px;
-  color: #c7a6ff;
-  background: #9b5cff18;
-  border: 1px solid #9b5cff44;
-  padding: 9px 13px;
-  border-radius: 30px;
+.links a:hover {
+  color: white;
 }
 
+.nav-button {
+  padding: 11px 17px;
+  border-radius: 9px;
+  background: #9b5cff20;
+  border: 1px solid #9b5cff55;
+  color: #d7bcff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.nav-button:hover {
+  background: var(--purple);
+  color: white;
+}
+
+/* HERO */
+
 .hero {
-  min-height: 690px;
-  padding: 110px 20px 100px;
+  min-height: 720px;
+  padding: 120px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -90,94 +127,108 @@ nav {
 }
 
 .tag {
-  color: #c5a5ff;
-  background: #9b5cff14;
-  border: 1px solid #9b5cff35;
-  padding: 9px 17px;
-  border-radius: 30px;
+  padding: 10px 18px;
+  border: 1px solid #a56aff55;
+  background: #a56aff13;
+  border-radius: 40px;
+  color: var(--purple-light);
   font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
+  letter-spacing: 3px;
+  margin-bottom: 32px;
 }
 
 .hero h1 {
-  font-size: clamp(75px, 15vw, 155px);
+  font-size: clamp(85px, 17vw, 175px);
   font-weight: 900;
-  letter-spacing: -10px;
+  letter-spacing: -12px;
   line-height: 1;
-  background: linear-gradient(180deg, #fff 20%, #b78aff 75%, #7540c9);
+  background: linear-gradient(180deg, #fff 15%, #c39aff 60%, #8044d4);
   -webkit-background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 35px #9b5cff35);
+  filter: drop-shadow(0 0 40px #9b5cff55);
+  animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 20px #9b5cff25);
+  }
+  to {
+    filter: drop-shadow(0 0 50px #9b5cff75);
+  }
 }
 
 .subtitle {
-  margin-top: 25px;
-  font-size: 17px;
-  color: var(--muted);
-  letter-spacing: 1px;
+  margin-top: 30px;
+  font-size: 18px;
+  color: #aaa7b5;
+  letter-spacing: 2px;
 }
 
 .description {
-  max-width: 470px;
-  margin-top: 15px;
-  color: #777583;
-  line-height: 1.8;
-  font-size: 13px;
+  max-width: 500px;
+  margin-top: 18px;
+  color: #85818f;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .buttons {
   display: flex;
-  gap: 13px;
-  margin-top: 35px;
+  gap: 15px;
   flex-wrap: wrap;
   justify-content: center;
+  margin-top: 38px;
 }
 
 .btn {
-  padding: 15px 26px;
-  border-radius: 9px;
-  text-decoration: none;
+  padding: 16px 27px;
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
   transition: .3s;
 }
 
 .primary {
-  color: white;
   background: var(--purple);
-  box-shadow: 0 0 30px #9b5cff40;
+  color: white;
+  box-shadow: 0 0 30px #9b5cff45;
 }
 
 .primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 45px #9b5cff80;
+  transform: translateY(-4px);
+  box-shadow: 0 0 45px #9b5cff85;
 }
 
 .secondary {
-  color: white;
-  border: 1px solid #ffffff25;
   background: #ffffff08;
+  border: 1px solid #ffffff25;
+  color: white;
 }
 
-.secondary:hover { background: #ffffff15; }
+.secondary:hover {
+  background: #ffffff16;
+  transform: translateY(-4px);
+}
+
+/* GENERAL SECTIONS */
 
 section {
-  width: min(1050px, 90%);
-  margin: 70px auto;
+  width: min(1080px, 90%);
+  margin: 110px auto;
 }
 
 .section-label {
   color: var(--purple);
   font-size: 11px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   text-align: center;
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 }
 
 .section-title {
-  font-size: clamp(27px, 5vw, 42px);
   text-align: center;
+  font-size: clamp(28px, 5vw, 43px);
   font-weight: 800;
 }
 
@@ -185,84 +236,161 @@ section {
   text-align: center;
   color: var(--muted);
   font-size: 13px;
-  margin-top: 13px;
+  margin-top: 15px;
+  line-height: 1.8;
 }
+
+/* FEATURES */
 
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-top: 40px;
+  gap: 18px;
+  margin-top: 45px;
 }
 
 .feature {
-  padding: 27px;
-  min-height: 190px;
-  border: 1px solid #ffffff12;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #ffffff0b, #ffffff03);
-  transition: .3s;
+  padding: 30px;
+  min-height: 220px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #ffffff0b, #ffffff02);
+  transition: .35s;
 }
 
 .feature:hover {
-  border-color: #9b5cff66;
-  transform: translateY(-5px);
+  transform: translateY(-7px);
+  border-color: #a56aff80;
+  background: linear-gradient(145deg, #a56aff17, #ffffff03);
 }
 
-.feature .icon {
-  font-size: 25px;
-  margin-bottom: 25px;
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #a56aff18;
+  border: 1px solid #a56aff40;
+  color: #c5a1ff;
+  font-size: 23px;
+  margin-bottom: 28px;
 }
 
 .feature h3 {
   font-size: 16px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .feature p {
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-.launch {
+/* ABOUT */
+
+.about-box {
+  padding: 75px 25px;
+  border-radius: 22px;
+  border: 1px solid #a56aff40;
+  background:
+    radial-gradient(ellipse at center, #792bca2b, transparent 75%),
+    #ffffff04;
   text-align: center;
-  padding: 65px 20px;
-  border: 1px solid #9b5cff35;
-  border-radius: 20px;
-  background: radial-gradient(ellipse at center, #54228a26, #ffffff04);
 }
 
-.launch h2 {
-  font-size: 35px;
-  margin-bottom: 15px;
+.about-box h2 {
+  font-size: clamp(30px, 5vw, 43px);
+  margin-bottom: 18px;
 }
 
-.launch p {
+.about-box p {
+  max-width: 480px;
+  margin: auto;
   color: var(--muted);
   font-size: 13px;
-  margin-bottom: 25px;
+  line-height: 1.9;
 }
 
+.about-box .btn {
+  display: inline-block;
+  margin-top: 30px;
+}
+
+/* FOOTER */
+
 footer {
-  border-top: 1px solid #ffffff12;
-  padding: 30px 5%;
+  border-top: 1px solid var(--border);
+  padding: 35px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
   color: #777583;
   font-size: 11px;
-  gap: 15px;
 }
 
-footer strong { color: white; letter-spacing: 3px; }
+footer strong {
+  color: white;
+  letter-spacing: 4px;
+  font-size: 18px;
+}
 
-@media(max-width: 650px) {
-  .links { display: none; }
-  .hero { min-height: 600px; }
-  .hero h1 { letter-spacing: -5px; }
-  .features { grid-template-columns: 1fr; }
-  footer { flex-direction: column; text-align: center; }
+/* ANIMATION */
+
+.reveal {
+  animation: appear .9s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+  nav {
+    padding: 15px;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding: 90px 20px;
+  }
+
+  .hero h1 {
+    letter-spacing: -6px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    margin: 80px auto;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 </style>
 </head>
@@ -271,74 +399,143 @@ footer strong { color: white; letter-spacing: 3px; }
 
 <nav>
   <div class="logo">V<span>.</span> VOID</div>
+
   <div class="links">
     <a href="#home">Главная</a>
     <a href="#features">Возможности</a>
     <a href="#about">О проекте</a>
   </div>
-  <div class="status">● IN DEVELOPMENT</div>
+
+  <a class="nav-button"
+     href="https://t.me/ВСТАВЬ_ССЫЛКУ"
+     target="_blank"
+     rel="noopener noreferrer">
+     Telegram ↗
+  </a>
 </nav>
 
 <main>
-  <div class="hero" id="home">
-    <div class="tag">THE FUTURE IS COMING</div>
+
+  <!-- HERO -->
+
+  <div class="hero reveal" id="home">
+
+    <div class="tag">✦ THE FUTURE IS COMING</div>
+
     <h1>VOID</h1>
-    <div class="subtitle">Your Minecraft. Your Style.</div>
+
+    <div class="subtitle">
+      YOUR MINECRAFT. YOUR STYLE.
+    </div>
+
     <p class="description">
-      Новый взгляд на Minecraft. Современный дизайн,
-      уникальная атмосфера и совершенно новый игровой опыт.
+      Новый взгляд на Minecraft.
+      Современный дизайн, уникальная атмосфера
+      и совершенно новый игровой опыт.
       Добро пожаловать в VOID.
     </p>
+
     <div class="buttons">
-      <a href="https://t.me/voidvisuals2803"
-         target="_blank" rel="noopener noreferrer"
-         class="btn primary">Наш Telegram ↗</a>
-      <a href="#features" class="btn secondary">Возможности</a>
+
+      <a href="https://t.me/ВСТАВЬ_ССЫЛКУ"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn primary">
+         Наш Telegram ↗
+      </a>
+
+      <a href="#features" class="btn secondary">
+        Возможности
+      </a>
+
     </div>
   </div>
 
+  <!-- FEATURES -->
+
   <section id="features">
+
     <div class="section-label">WHY VOID?</div>
-    <h2 class="section-title">Больше, чем просто клиент.</h2>
+
+    <h2 class="section-title">
+      Больше, чем просто клиент.
+    </h2>
+
     <p class="section-desc">
       Мы создаём новый визуальный опыт для Minecraft.
     </p>
 
     <div class="features">
+
       <div class="feature">
-        <div class="icon">✦</div>
+        <div class="feature-icon">✦</div>
         <h3>Unique Design</h3>
-        <p>Современный интерфейс с вниманием к каждой детали.</p>
+        <p>
+          Современный интерфейс с вниманием
+          к каждой детали.
+        </p>
       </div>
+
       <div class="feature">
-        <div class="icon">◈</div>
+        <div class="feature-icon">◈</div>
         <h3>Visual Experience</h3>
-        <p>Новый визуальный стиль и индивидуальная атмосфера.</p>
+        <p>
+          Новый визуальный стиль
+          и индивидуальная атмосфера.
+        </p>
       </div>
+
       <div class="feature">
-        <div class="icon">⚡</div>
+        <div class="feature-icon">⚡</div>
         <h3>Performance</h3>
-        <p>Работа над комфортом и удобством использования.</p>
+        <p>
+          Работа над комфортом
+          и удобством использования.
+        </p>
       </div>
+
     </div>
   </section>
 
+  <!-- ABOUT -->
+
   <section id="about">
-    <div class="launch">
-      <div class="section-label">COMING SOON</div>
+
+    <div class="about-box">
+
+      <div class="section-label">
+        COMING SOON
+      </div>
+
       <h2>Enter the VOID.</h2>
-      <p>Проект находится в разработке. Следи за обновлениями.</p>
-      <a href="https://t.me/voidvisuals2803"
-         target="_blank" rel="noopener noreferrer"
-         class="btn primary">Наш Telegram ↗</a>
+
+      <p>
+        Проект находится в разработке.
+        Следи за новостями, обновлениями
+        и запуском VOID в нашем Telegram-канале.
+      </p>
+
+      <a href="https://t.me/ВСТАВЬ_ССЫЛКУ"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn primary">
+         Присоединиться ↗
+      </a>
+
     </div>
+
   </section>
+
 </main>
 
 <footer>
+
   <strong>VOID</strong>
+
   <span>© 2026 VOID PROJECT. All rights reserved.</span>
+
   <span>Made for Minecraft community.</span>
+
 </footer>
 
 </body>
