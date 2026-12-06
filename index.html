@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>SHARKS VISUAL — Minecraft Visual Client</title>
-<meta name="description" content="SHARKS VISUAL — a new generation of Minecraft visual client.">
+<meta name="description" content="SHARKS VISUAL — новое поколение визуальных клиентов Minecraft.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +90,28 @@ nav {
   color: white;
 }
 
+/* TELEGRAM BUTTON */
+
+.links a.telegram-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 10px 0;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.links a.telegram-nav:hover {
+  color: #229ED9;
+  transform: translateY(-2px);
+  text-shadow: 0 0 15px #229ED955;
+}
+
 .nav-btn {
   background: var(--red);
   color: white;
@@ -98,30 +120,6 @@ nav {
   text-decoration: none;
   font-weight: 800;
   font-size: 12px;
-}
-
-/* TELEGRAM */
-
-.telegram-nav {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  background: #229ED9;
-  color: white !important;
-  padding: 11px 16px;
-  border-radius: 7px;
-  font-size: 12px !important;
-  font-weight: 800;
-  text-decoration: none;
-  transition: .25s;
-  box-shadow: 0 0 20px #229ED925;
-}
-
-.telegram-nav:hover {
-  background: #168ac1;
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px #229ED955;
 }
 
 /* HERO */
@@ -186,7 +184,7 @@ nav {
   cursor: pointer;
 }
 
-/* NEW BUTTON DESIGN */
+/* DOWNLOAD BUTTON */
 
 .primary {
   display: inline-flex;
@@ -432,9 +430,9 @@ footer b {
   <div class="logo">SHARKS<span>.</span></div>
 
   <div class="links">
-    <a href="#home">Home</a>
-    <a href="#features">Features</a>
-    <a href="#download">Download</a>
+    <a href="#home">Главная</a>
+    <a href="#features">Возможности</a>
+    <a href="#download">Скачать</a>
 
     <a
       href="https://t.me/voidvisuals2803"
@@ -442,11 +440,11 @@ footer b {
       rel="noopener noreferrer"
       class="telegram-nav"
     >
-      ✈ OUR TELEGRAM ↗
+      ✈ НАШ TELEGRAM ↗
     </a>
   </div>
 
-  <a class="nav-btn" href="#download">GET CLIENT</a>
+  <a class="nav-btn" href="#download">СКАЧАТЬ КЛИЕНТ</a>
 </nav>
 
 <main>
@@ -454,48 +452,57 @@ footer b {
 <!-- HERO -->
 
 <section class="hero" id="home">
+
   <div class="tag">✦ MINECRAFT VISUAL CLIENT</div>
 
   <h1>SHARKS<span> VISUAL</span></h1>
 
   <p>
-    Experience Minecraft in a completely new way.
-    Custom visuals, beautiful interfaces and
-    advanced personalization. Built for your style.
+    Открой Minecraft совершенно по-новому.
+    Уникальный визуальный стиль, красивые интерфейсы
+    и расширенная персонализация.
   </p>
 
   <div class="buttons">
-    <a href="#download" class="btn primary">DOWNLOAD CLIENT ↗</a>
-    <a href="#features" class="btn secondary">EXPLORE FEATURES</a>
+    <a href="#download" class="btn primary">
+      СКАЧАТЬ КЛИЕНТ ↗
+    </a>
+
+    <a href="#features" class="btn secondary">
+      ВОЗМОЖНОСТИ
+    </a>
   </div>
 
   <div class="stats">
+
     <div class="stat">
       <strong>1.21.4</strong>
-      <span>MINECRAFT VERSION</span>
+      <span>ВЕРСИЯ MINECRAFT</span>
     </div>
 
     <div class="stat">
       <strong>VISUAL</strong>
-      <span>CLIENT TYPE</span>
+      <span>ТИП КЛИЕНТА</span>
     </div>
 
     <div class="stat">
       <strong>FREE</strong>
-      <span>STARTING PRICE</span>
+      <span>СТАРТОВАЯ ЦЕНА</span>
     </div>
+
   </div>
 </section>
 
 <!-- FEATURES -->
 
 <section id="features">
-  <div class="section-label">WHAT WE OFFER</div>
 
-  <h2 class="section-title">BUILT FOR YOUR STYLE.</h2>
+  <div class="section-label">ВОЗМОЖНОСТИ</div>
+
+  <h2 class="section-title">СОЗДАН ДЛЯ ТВОЕГО СТИЛЯ.</h2>
 
   <p class="section-desc">
-    Everything you need to customize your Minecraft experience.
+    Всё необходимое для персонализации Minecraft.
   </p>
 
   <div class="features">
@@ -503,37 +510,37 @@ footer b {
     <div class="feature">
       <div class="feature-icon">◈</div>
       <h3>Custom HUD</h3>
-      <p>Personalize your interface with customizable HUD elements and layouts.</p>
+      <p>Настраивай игровой интерфейс и расположение HUD-элементов.</p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">⌨</div>
       <h3>Keystrokes</h3>
-      <p>Display your keyboard inputs with a clean and modern design.</p>
+      <p>Отображение нажатий клавиш в современном стиле.</p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">◉</div>
       <h3>CPS Counter</h3>
-      <p>Track your clicks with a customizable clicks-per-second counter.</p>
+      <p>Отслеживай количество кликов в секунду.</p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">⚡</div>
       <h3>FPS Display</h3>
-      <p>Keep track of your game performance in real time.</p>
+      <p>Следи за производительностью игры в реальном времени.</p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">◐</div>
       <h3>Custom Themes</h3>
-      <p>Make your interface unique with custom colors and visual styles.</p>
+      <p>Создавай уникальный интерфейс с собственными цветами.</p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">✦</div>
       <h3>Smooth Animations</h3>
-      <p>Enjoy clean transitions and carefully designed interface animations.</p>
+      <p>Наслаждайся плавными переходами и анимациями.</p>
     </div>
 
   </div>
@@ -542,12 +549,13 @@ footer b {
 <!-- DOWNLOAD -->
 
 <section class="download" id="download">
-  <div class="section-label">GET STARTED</div>
 
-  <h2 class="section-title">JOIN THE SHARKS.</h2>
+  <div class="section-label">НАЧАТЬ</div>
+
+  <h2 class="section-title">ПРИСОЕДИНЯЙСЯ К SHARKS.</h2>
 
   <p class="section-desc">
-    Your Minecraft experience starts here.
+    Твой новый опыт Minecraft начинается здесь.
   </p>
 
   <div class="download-card">
@@ -555,16 +563,16 @@ footer b {
     <h2>SHARKS VISUAL</h2>
 
     <p>
-      Ready to experience something different?
-      Download the latest version of Sharks Visual.
+      Готов попробовать что-то новое?
+      Скачай последнюю версию Sharks Visual.
     </p>
 
     <a href="#" class="btn primary" id="downloadBtn">
-      DOWNLOAD FOR WINDOWS ↗
+      СКАЧАТЬ ДЛЯ WINDOWS ↗
     </a>
 
     <span class="version">
-      Minecraft 1.21.4 · Coming Soon
+      Minecraft 1.21.4 · СКОРО
     </span>
 
   </div>
@@ -576,13 +584,13 @@ footer b {
 
 <footer>
   <div><b>SHARKS VISUAL</b> © 2026</div>
-  <div>Independent Minecraft visual client project.</div>
+  <div>Независимый проект визуального клиента Minecraft.</div>
 </footer>
 
 <script>
 document.getElementById("downloadBtn").addEventListener("click", function(e) {
   e.preventDefault();
-  alert("Sharks Visual is not released yet. Stay tuned!");
+  alert("SHARKS VISUAL ещё не выпущен. Следите за новостями!");
 });
 </script>
 
