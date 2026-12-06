@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>SHARKS VISUAL — Minecraft Visual Client</title>
 <meta name="description" content="SHARKS VISUAL — a new generation of Minecraft visual client.">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 :root {
   --red: #ff263c;
   --bg: #080808;
@@ -18,9 +21,15 @@
   --telegram: #229ED9;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--bg);
@@ -60,7 +69,9 @@ nav {
   letter-spacing: -1px;
 }
 
-.logo span { color: var(--red); }
+.logo span {
+  color: var(--red);
+}
 
 .links {
   display: flex;
@@ -75,7 +86,9 @@ nav {
   transition: .2s;
 }
 
-.links a:hover { color: white; }
+.links a:hover {
+  color: white;
+}
 
 .nav-btn {
   background: var(--red);
@@ -87,7 +100,7 @@ nav {
   font-size: 12px;
 }
 
-/* TELEGRAM NAV BUTTON */
+/* TELEGRAM */
 
 .telegram-nav {
   display: inline-flex;
@@ -107,7 +120,6 @@ nav {
 
 .telegram-nav:hover {
   background: #168ac1;
-  color: white !important;
   transform: translateY(-2px);
   box-shadow: 0 0 25px #229ED955;
 }
@@ -174,15 +186,35 @@ nav {
   cursor: pointer;
 }
 
+/* NEW BUTTON DESIGN */
+
 .primary {
-  background: var(--red);
-  color: white;
-  box-shadow: 0 0 30px #ff263c35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 34px;
+  border-radius: 8px;
+  background: #171719;
+  color: #ffffff;
+  border: 1px solid #ff263c70;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  transition: all .3s ease;
+  box-shadow: 0 0 20px #ff263c10;
 }
 
 .primary:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 40px #ff263c75;
+  background: #ff263c;
+  border-color: #ff263c;
+  box-shadow: 0 0 35px #ff263c45;
+  transform: translateY(-3px);
+}
+
+.primary:active {
+  transform: scale(.97);
 }
 
 .secondary {
@@ -190,28 +222,9 @@ nav {
   color: white;
 }
 
-.secondary:hover { background: #ffffff12; }
-
-/* TELEGRAM DOWNLOAD BUTTON */
-
-.telegram-btn {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 14px 25px;
-  border: 1px solid var(--telegram);
-  border-radius: 7px;
-  color: var(--telegram);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 800;
-  transition: .25s;
-}
-
-.telegram-btn:hover {
-  background: var(--telegram);
-  color: white;
+.secondary:hover {
+  background: #ffffff12;
   transform: translateY(-3px);
-  box-shadow: 0 0 25px #229ed955;
 }
 
 /* STATS */
@@ -238,7 +251,9 @@ nav {
 
 /* SECTIONS */
 
-section { padding: 100px 8%; }
+section {
+  padding: 100px 8%;
+}
 
 .section-label {
   color: var(--red);
@@ -296,7 +311,10 @@ section { padding: 100px 8%; }
   margin-bottom: 22px;
 }
 
-.feature h3 { font-size: 17px; margin-bottom: 12px; }
+.feature h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
 
 .feature p {
   color: var(--muted);
@@ -318,6 +336,12 @@ section { padding: 100px 8%; }
   background: #111113;
   border: 1px solid #ff263c35;
   border-radius: 16px;
+  transition: .3s;
+}
+
+.download-card:hover {
+  border-color: #ff263c65;
+  box-shadow: 0 0 45px #ff263c10;
 }
 
 .download-card h2 {
@@ -352,7 +376,9 @@ footer {
   font-size: 11px;
 }
 
-footer b { color: white; }
+footer b {
+  color: white;
+}
 
 /* MOBILE */
 
@@ -370,15 +396,25 @@ footer b { color: white; }
     gap: 15px;
   }
 
-  .nav-btn { display: none; }
+  .nav-btn {
+    display: none;
+  }
 
-  .hero h1 { letter-spacing: -3px; }
+  .hero h1 {
+    letter-spacing: -3px;
+  }
 
-  .stats { gap: 35px; }
+  .stats {
+    gap: 35px;
+  }
 
-  .features { grid-template-columns: 1fr; }
+  .features {
+    grid-template-columns: 1fr;
+  }
 
-  section { padding: 75px 6%; }
+  section {
+    padding: 75px 6%;
+  }
 
   footer {
     flex-direction: column;
@@ -438,10 +474,12 @@ footer b { color: white; }
       <strong>1.21.4</strong>
       <span>MINECRAFT VERSION</span>
     </div>
+
     <div class="stat">
       <strong>VISUAL</strong>
       <span>CLIENT TYPE</span>
     </div>
+
     <div class="stat">
       <strong>FREE</strong>
       <span>STARTING PRICE</span>
@@ -453,12 +491,15 @@ footer b { color: white; }
 
 <section id="features">
   <div class="section-label">WHAT WE OFFER</div>
+
   <h2 class="section-title">BUILT FOR YOUR STYLE.</h2>
+
   <p class="section-desc">
     Everything you need to customize your Minecraft experience.
   </p>
 
   <div class="features">
+
     <div class="feature">
       <div class="feature-icon">◈</div>
       <h3>Custom HUD</h3>
@@ -494,6 +535,7 @@ footer b { color: white; }
       <h3>Smooth Animations</h3>
       <p>Enjoy clean transitions and carefully designed interface animations.</p>
     </div>
+
   </div>
 </section>
 
@@ -501,13 +543,17 @@ footer b { color: white; }
 
 <section class="download" id="download">
   <div class="section-label">GET STARTED</div>
+
   <h2 class="section-title">JOIN THE SHARKS.</h2>
+
   <p class="section-desc">
     Your Minecraft experience starts here.
   </p>
 
   <div class="download-card">
+
     <h2>SHARKS VISUAL</h2>
+
     <p>
       Ready to experience something different?
       Download the latest version of Sharks Visual.
@@ -517,20 +563,10 @@ footer b { color: white; }
       DOWNLOAD FOR WINDOWS ↗
     </a>
 
-    <br>
-
-    <a
-      href="https://t.me/voidvisuals2803"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="telegram-btn"
-    >
-      ✈ JOIN OUR TELEGRAM ↗
-    </a>
-
     <span class="version">
       Minecraft 1.21.4 · Coming Soon
     </span>
+
   </div>
 </section>
 
