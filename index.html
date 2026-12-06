@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sharks Visual — Minecraft Visual Client</title>
-<meta name="description" content="Sharks Visual — a new generation of Minecraft visual client.">
+<title>SHARKS VISUAL — Minecraft Visual Client</title>
+<meta name="description" content="SHARKS VISUAL — a new generation of Minecraft visual client.">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
@@ -14,11 +15,18 @@
   --panel: #111113;
   --text: #ffffff;
   --muted: #929292;
+  --telegram: #229ED9;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--bg);
@@ -36,8 +44,10 @@ body::before {
   z-index: -1;
 }
 
+/* NAVIGATION */
+
 nav {
-  height: 82px;
+  min-height: 82px;
   padding: 0 8%;
   display: flex;
   align-items: center;
@@ -56,11 +66,14 @@ nav {
   letter-spacing: -1px;
 }
 
-.logo span { color: var(--red); }
+.logo span {
+  color: var(--red);
+}
 
 .links {
   display: flex;
-  gap: 32px;
+  gap: 25px;
+  align-items: center;
 }
 
 .links a {
@@ -70,7 +83,9 @@ nav {
   transition: .2s;
 }
 
-.links a:hover { color: white; }
+.links a:hover {
+  color: white;
+}
 
 .nav-btn {
   background: var(--red);
@@ -81,6 +96,8 @@ nav {
   font-weight: 800;
   font-size: 12px;
 }
+
+/* HERO */
 
 .hero {
   min-height: 690px;
@@ -158,7 +175,38 @@ nav {
   color: white;
 }
 
-.secondary:hover { background: #ffffff12; }
+.secondary:hover {
+  background: #ffffff12;
+}
+
+/* TELEGRAM BUTTON */
+
+.telegram-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 14px 25px;
+  border: 1px solid var(--telegram);
+  border-radius: 7px;
+  color: var(--telegram);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .25s;
+}
+
+.telegram-btn:hover {
+  background: var(--telegram);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #229ed955;
+}
+
+.telegram-nav {
+  color: var(--telegram) !important;
+  font-weight: 800;
+}
+
+/* STATS */
 
 .stats {
   display: flex;
@@ -180,6 +228,8 @@ nav {
   display: block;
 }
 
+/* SECTIONS */
+
 section {
   padding: 100px 8%;
 }
@@ -196,7 +246,7 @@ section {
   text-align: center;
   font-size: clamp(30px, 5vw, 45px);
   font-weight: 900;
-  margin: 15px 0 15px;
+  margin: 15px 0;
   letter-spacing: -2px;
 }
 
@@ -206,6 +256,8 @@ section {
   font-size: 14px;
   margin-bottom: 55px;
 }
+
+/* FEATURES */
 
 .features {
   display: grid;
@@ -238,13 +290,18 @@ section {
   margin-bottom: 22px;
 }
 
-.feature h3 { font-size: 17px; margin-bottom: 12px; }
+.feature h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
 
 .feature p {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
 }
+
+/* DOWNLOAD */
 
 .download {
   text-align: center;
@@ -280,6 +337,8 @@ section {
   margin-top: 20px;
 }
 
+/* FOOTER */
+
 footer {
   padding: 30px 8%;
   border-top: 1px solid #ffffff12;
@@ -290,35 +349,89 @@ footer {
   font-size: 11px;
 }
 
-footer b { color: white; }
+footer b {
+  color: white;
+}
+
+/* MOBILE */
 
 @media(max-width: 750px) {
-  nav { padding: 0 5%; }
-  .links { display: none; }
-  .hero h1 { letter-spacing: -3px; }
-  .stats { gap: 35px; }
-  .features { grid-template-columns: 1fr; }
-  section { padding: 75px 6%; }
-  footer { flex-direction: column; text-align: center; }
+  nav {
+    padding: 20px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-btn {
+    display: none;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .stats {
+    gap: 35px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 75px 6%;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 </style>
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
 
 <nav>
   <div class="logo">SHARKS<span>.</span></div>
+
   <div class="links">
     <a href="#home">Home</a>
     <a href="#features">Features</a>
     <a href="#download">Download</a>
+
+    <a
+      href="https://t.me/voidvisuals2803"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="telegram-nav"
+    >
+      OUR TELEGRAM ↗
+    </a>
   </div>
+
   <a class="nav-btn" href="#download">GET CLIENT</a>
 </nav>
 
 <main>
+
+<!-- HERO -->
+
 <section class="hero" id="home">
+
   <div class="tag">✦ MINECRAFT VISUAL CLIENT</div>
+
   <h1>SHARKS<span> VISUAL</span></h1>
+
   <p>
     Experience Minecraft in a completely new way.
     Custom visuals, beautiful interfaces and
@@ -326,96 +439,159 @@ footer b { color: white; }
   </p>
 
   <div class="buttons">
-    <a href="#download" class="btn primary">DOWNLOAD CLIENT ↗</a>
-    <a href="#features" class="btn secondary">EXPLORE FEATURES</a>
+    <a href="#download" class="btn primary">
+      DOWNLOAD CLIENT ↗
+    </a>
+
+    <a href="#features" class="btn secondary">
+      EXPLORE FEATURES
+    </a>
   </div>
 
   <div class="stats">
+
     <div class="stat">
       <strong>1.21.4</strong>
       <span>MINECRAFT VERSION</span>
     </div>
+
     <div class="stat">
       <strong>VISUAL</strong>
       <span>CLIENT TYPE</span>
     </div>
+
     <div class="stat">
       <strong>FREE</strong>
       <span>STARTING PRICE</span>
     </div>
+
   </div>
 </section>
 
+<!-- FEATURES -->
+
 <section id="features">
+
   <div class="section-label">WHAT WE OFFER</div>
-  <h2 class="section-title">BUILT FOR YOUR STYLE.</h2>
+
+  <h2 class="section-title">
+    BUILT FOR YOUR STYLE.
+  </h2>
+
   <p class="section-desc">
     Everything you need to customize your Minecraft experience.
   </p>
 
   <div class="features">
+
     <div class="feature">
       <div class="feature-icon">◈</div>
       <h3>Custom HUD</h3>
-      <p>Personalize your interface with customizable HUD elements and layouts.</p>
+      <p>
+        Personalize your interface with customizable HUD elements and layouts.
+      </p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">⌨</div>
       <h3>Keystrokes</h3>
-      <p>Display your keyboard inputs with a clean and modern design.</p>
+      <p>
+        Display your keyboard inputs with a clean and modern design.
+      </p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">◉</div>
       <h3>CPS Counter</h3>
-      <p>Track your clicks with a customizable clicks-per-second counter.</p>
+      <p>
+        Track your clicks with a customizable clicks-per-second counter.
+      </p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">⚡</div>
       <h3>FPS Display</h3>
-      <p>Keep track of your game performance in real time.</p>
+      <p>
+        Keep track of your game performance in real time.
+      </p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">◐</div>
       <h3>Custom Themes</h3>
-      <p>Make your interface unique with custom colors and visual styles.</p>
+      <p>
+        Make your interface unique with custom colors and visual styles.
+      </p>
     </div>
 
     <div class="feature">
       <div class="feature-icon">✦</div>
       <h3>Smooth Animations</h3>
-      <p>Enjoy clean transitions and carefully designed interface animations.</p>
+      <p>
+        Enjoy clean transitions and carefully designed interface animations.
+      </p>
     </div>
+
   </div>
 </section>
 
+<!-- DOWNLOAD -->
+
 <section class="download" id="download">
+
   <div class="section-label">GET STARTED</div>
-  <h2 class="section-title">JOIN THE SHARKS.</h2>
+
+  <h2 class="section-title">
+    JOIN THE SHARKS.
+  </h2>
+
   <p class="section-desc">
     Your Minecraft experience starts here.
   </p>
 
   <div class="download-card">
+
     <h2>SHARKS VISUAL</h2>
+
     <p>
       Ready to experience something different?
       Download the latest version of Sharks Visual.
     </p>
+
     <a href="#" class="btn primary" id="downloadBtn">
       DOWNLOAD FOR WINDOWS ↗
     </a>
-    <span class="version">Minecraft 1.21.4 · Coming Soon</span>
+
+    <br>
+
+    <a
+      href="https://t.me/voidvisuals2803"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="telegram-btn"
+    >
+      JOIN OUR TELEGRAM ↗
+    </a>
+
+    <span class="version">
+      Minecraft 1.21.4 · Coming Soon
+    </span>
+
   </div>
 </section>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  <div><b>SHARKS VISUAL</b> © 2026</div>
-  <div>Independent Minecraft visual client project.</div>
+  <div>
+    <b>SHARKS VISUAL</b> © 2026
+  </div>
+
+  <div>
+    Independent Minecraft visual client project.
+  </div>
 </footer>
 
 <script>
